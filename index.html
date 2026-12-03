@@ -358,6 +358,11 @@
     color: var(--ink);
   }
 
+  /* ---------- shop photos ---------- */
+  figure.shot { margin: 36px 0 0; }
+  figure.shot img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--wash); }
+  figure.shot figcaption { margin-top: 12px; color: var(--muted); text-align: left; }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .thread { animation: none; }
@@ -516,6 +521,10 @@
         <address>Marco Polostraat 223H<br>1056 DL Amsterdam</address>
         <p class="contact">Phone <a href="tel:+31202390780">+31 20 239 0780</a></p>
         <a class="button label" href="https://www.google.com/maps/search/?api=1&amp;query=Ramen+Tsumugi+Amsterdam%2C+Marco+Polostraat+223H%2C+1056+DL+Amsterdam" target="_blank" rel="noopener">Open in Google Maps</a>
+        <figure class="shot">
+          <img src="images/exterior.jpg" alt="The shopfront of Ramen Tsumugi at Marco Polostraat 223H" loading="lazy" style="object-position: 30% 50%;">
+          <figcaption class="label">Look for the door marked 223H</figcaption>
+        </figure>
       </div>
       <div>
         <h3 class="label">Hours</h3>
@@ -531,6 +540,10 @@
           </tbody>
         </table>
         <p class="hours-note"><strong>Mostly walk-in.</strong> No booking needed; seats are easiest to get before 19:00. Coming with a larger group? <a href="#tebi-reservations">Reserve a table</a>.</p>
+        <figure class="shot">
+          <img src="images/interior.jpg" alt="Inside Ramen Tsumugi: a counter with four stools, wooden tables and an open kitchen" loading="lazy" style="object-position: 55% 60%;">
+          <figcaption class="label">Counter seats and tables</figcaption>
+        </figure>
       </div>
     </div>
   </section>
