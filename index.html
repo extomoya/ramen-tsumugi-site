@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ramen Tsumugi Amsterdam</title>
-<meta name="description" content="Ramen Tsumugi Amsterdam. Tantanmen and ramen on Marco Polostraat, Amsterdam-West. Open 17:00 to 22:00, closed on Tuesdays.">
+<meta name="description" content="Ramen Tsumugi Amsterdam. Tantanmen and ramen on Marco Polostraat, Amsterdam-West. Open 17:00 to 22:00 (Sundays 16:00 to 21:00), closed on Tuesdays.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -391,7 +391,7 @@
       <li><a href="https://live.tebi.co/api/u/qDe2d9AvKE8=" target="_blank" rel="noopener">Takeaway</a></li>
       <li><a href="https://www.instagram.com/ramen_tsumugi/" target="_blank" rel="noopener">Instagram</a></li>
     </ul>
-    <span class="now" id="open-status" data-open="false"><span class="dot" aria-hidden="true"></span><span id="open-text">17:00 – 22:00 · Closed Tuesdays</span></span>
+    <span class="now" id="open-status" data-open="false"><span class="dot" aria-hidden="true"></span><span id="open-text">17:00 – 22:00 · Sun 16:00 – 21:00 · Closed Tue</span></span>
   </nav>
 </header>
 
@@ -540,7 +540,7 @@
             <tr data-day="Thursday"><th scope="row">Thursday</th><td>17:00 – 22:00</td></tr>
             <tr data-day="Friday"><th scope="row">Friday</th><td>17:00 – 22:00</td></tr>
             <tr data-day="Saturday"><th scope="row">Saturday</th><td>17:00 – 22:00</td></tr>
-            <tr data-day="Sunday"><th scope="row">Sunday</th><td>17:00 – 22:00</td></tr>
+            <tr data-day="Sunday"><th scope="row">Sunday</th><td>16:00 – 21:00</td></tr>
           </tbody>
         </table>
         <p class="hours-note"><strong>Mostly walk-in.</strong> No booking needed; seats are easiest to get before 6:30pm or after 8pm. Coming with a larger group? <a href="#tebi-reservations">Reserve a table</a>.</p>
@@ -560,8 +560,19 @@
 
 <script>
   (function () {
-    var OPEN = 17, CLOSE = 22, CLOSED_DAY = "Tuesday";
     var DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    // Opening hours per day [open, close]; null = closed
+    var HOURS = {
+      Monday: [17, 22], Tuesday: null, Wednesday: [17, 22], Thursday: [17, 22],
+      Friday: [17, 22], Saturday: [17, 22], Sunday: [16, 21]
+    };
+    function nextOpening(i) {
+      for (var k = 1; k <= 7; k++) {
+        var d = DAYS[(i + k) % 7];
+        if (HOURS[d]) return (k === 1 ? "tomorrow" : d) + " " + HOURS[d][0] + ":00";
+      }
+      return "";
+    }
     try {
       var parts = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Europe/Amsterdam", weekday: "long", hour: "2-digit", hour12: false
@@ -576,19 +587,16 @@
       var row = document.querySelector('tr[data-day="' + day + '"]');
       if (row) row.classList.add("today");
 
-      var text, open = false;
-      if (day === CLOSED_DAY) {
-        text = "Closed today · Open tomorrow 17:00";
-      } else if (hour < OPEN) {
-        text = "Open today from 17:00";
-      } else if (hour < CLOSE) {
-        text = "Open now until 22:00";
+      var text, open = false, h = HOURS[day];
+      if (!h) {
+        text = "Closed today · Open " + nextOpening(i);
+      } else if (hour < h[0]) {
+        text = "Open today from " + h[0] + ":00";
+      } else if (hour < h[1]) {
+        text = "Open now until " + h[1] + ":00";
         open = true;
       } else {
-        var next = DAYS[(i + 1) % 7];
-        text = next === CLOSED_DAY
-          ? "Closed tonight · Open " + DAYS[(i + 2) % 7] + " 17:00"
-          : "Closed tonight · Open tomorrow 17:00";
+        text = "Closed tonight · Open " + nextOpening(i);
       }
       document.getElementById("open-text").textContent = text;
       document.getElementById("open-status").setAttribute("data-open", open ? "true" : "false");
