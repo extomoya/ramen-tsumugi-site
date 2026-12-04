@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japanese Katsu Sando · from the Ramen Tsumugi kitchen, Amsterdam</title>
+<meta name="description" content="Japanese Katsu Sando: authentic Japanese katsu sandos made in the Ramen Tsumugi kitchen on Marco Polostraat, Amsterdam-West. Opening hours on Instagram. Order on Uber Eats or pick one up.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="canonical" href="https://tsumugi.nl/katsu-sando">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Same paper, type and layout as the Tsumugi page.
+     Karashi (Japanese mustard) is added as the sando's own colour;
+     the indigo thread stays for anything that leads back to Tsumugi. */
+
+  /* Layout idea: a white page with wide margins. A quiet splash with the name only,
+     then full-width photos, then Japanese and English set side by side.
+     One indigo thread (tsumugi = spun thread) is the only accent. */
+  :root {
+    --paper: #ffffff;
+    --wash: #f3f3f1;
+    --ink: #111111;
+    --muted: #6b6b6b;
+    --line: #e2e2df;
+    --thread: #2b3f8c;
+    --font-mark: "Josefin Sans", "Futura", "Avenir Next", Arial, sans-serif;
+    --font-en: "EB Garamond", "Garamond", Georgia, serif;
+    --font-ja: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --gutter: clamp(20px, 6vw, 88px);
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-en);
+    font-size: 1.125rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--thread); outline-offset: 3px; }
+  img { max-width: 100%; display: block; }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* small caps label used for nav and section subtitles */
+  .label {
+    font-family: var(--font-mark);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- splash ---------- */
+  .splash {
+    min-height: min(80vh, 760px);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding-top: 28px;
+  }
+  .splash .centre {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    gap: 22px;
+    padding: 40px 0;
+  }
+  .wordmark {
+    font-family: var(--font-mark);
+    font-weight: 300;
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    line-height: 1;
+  }
+  .wordmark .w-big {
+    font-size: clamp(2.75rem, 9vw, 5.5rem);
+    letter-spacing: 0.32em;
+    margin-right: -0.32em; /* balance trailing tracking */
+  }
+  .wordmark .w-small {
+    font-family: var(--font-mark);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.36em;
+    margin-right: -0.36em;
+  }
+  .sub {
+    font-family: var(--font-mark);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    margin: 0 -0.36em 0 0;
+  }
+  .thread {
+    width: 1px;
+    height: 56px;
+    background: var(--thread);
+    transform-origin: top;
+    animation: spin 1.4s cubic-bezier(.2,.7,.2,1) .2s both;
+  }
+  @keyframes spin { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+  nav.bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px 24px;
+    padding: 18px 0 26px;
+  }
+  nav.bar ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 34px;
+    list-style: none;
+    margin: 0; padding: 0;
+  }
+  nav.bar a { text-decoration: none; }
+  nav.bar a:hover { color: var(--thread); }
+  .now {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+  }
+  .now .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    border: 1.5px solid var(--thread);
+    flex: none;
+  }
+  .now[data-open="true"] { color: var(--ink); }
+  .now[data-open="true"] .dot { background: var(--thread); }
+
+  /* ---------- photos ---------- */
+  .photo {
+    position: relative;
+    margin: 0;
+    background: var(--wash);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .photo.wide { aspect-ratio: 16 / 8; }
+  .photo.square { aspect-ratio: 4 / 3; }
+  .photo .slot {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    color: var(--muted);
+    text-align: center;
+    padding: 16px;
+  }
+  .photo .slot::before {
+    content: "";
+    width: 34px; height: 34px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: .6;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 640px) { .photo.wide { aspect-ratio: 4 / 3; } }
+
+  /* ---------- bilingual blocks ---------- */
+  .duo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px clamp(32px, 7vw, 110px);
+    padding: clamp(64px, 10vw, 128px) 0;
+  }
+  .duo .ja { font-family: var(--font-ja); }
+  .duo h2 {
+    font-weight: 400;
+    margin: 0 0 1.4em;
+    text-wrap: balance;
+  }
+  .duo .ja h2 {
+    font-family: var(--font-ja);
+    font-weight: 600;
+    font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+    line-height: 1.8;
+    letter-spacing: 0.08em;
+  }
+  .duo .en h2 {
+    font-family: var(--font-en);
+    font-size: clamp(1.625rem, 2.8vw, 2.125rem);
+    line-height: 1.3;
+  }
+  .duo .ja p { font-size: 0.9375rem; line-height: 2.1; letter-spacing: 0.04em; margin: 0; }
+  .duo .en p { margin: 0; max-width: 32em; }
+  .duo p + p { margin-top: 1em; }
+  @media (max-width: 760px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ---------- section heads ---------- */
+  .head {
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    padding: clamp(72px, 10vw, 120px) 0 clamp(40px, 6vw, 64px);
+  }
+  .head h2 {
+    font-family: var(--font-mark);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+    letter-spacing: 0.3em;
+    margin: 0 -0.3em 0 0;
+    line-height: 1;
+  }
+  .head .kana {
+    font-family: var(--font-ja);
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+  }
+  section { scroll-margin-top: 16px; }
+  .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+  /* ---------- menu ---------- */
+  .signature {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px clamp(24px, 4vw, 56px);
+  }
+  .dish { display: grid; gap: 18px; align-content: start; }
+  .dish .names { display: grid; gap: 2px; }
+  .dish h3 {
+    font-family: var(--font-en);
+    font-weight: 500;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 0;
+  }
+  .dish .jp { font-family: var(--font-ja); font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); }
+  .dish p { margin: 0; color: var(--muted); }
+  @media (max-width: 640px) { .signature { grid-template-columns: minmax(0, 1fr); } }
+
+  .also { margin: 28px 0 0; color: var(--muted); font-size: 1rem; }
+  .also span { color: var(--ink); }
+  .course {
+    margin-top: clamp(56px, 8vw, 88px);
+    padding-top: clamp(40px, 6vw, 56px);
+    border-top: 1px solid var(--line);
+  }
+  .course > h4 { margin: 0 0 28px; color: var(--thread); }
+  .sides {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px clamp(20px, 3vw, 40px);
+  }
+  .dish.small { gap: 14px; }
+  .dish.small h3 { font-size: 1.25rem; }
+  .dish.small p { font-size: 0.9375rem; }
+  @media (max-width: 860px) { .sides { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .sides { grid-template-columns: minmax(0, 1fr); } }
+  .list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px clamp(24px, 4vw, 56px);
+    margin-top: clamp(56px, 8vw, 88px);
+    padding-top: clamp(40px, 6vw, 56px);
+    border-top: 1px solid var(--line);
+  }
+  .list h4 { margin: 0 0 14px; color: var(--thread); }
+  .list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .list li { display: grid; gap: 0; }
+  .list li .n { font-size: 1.1875rem; }
+  .list li .d { font-size: 0.9375rem; color: var(--muted); }
+  @media (max-width: 760px) { .list { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ---------- find us ---------- */
+  .find {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px clamp(32px, 7vw, 110px);
+    padding-bottom: clamp(72px, 10vw, 120px);
+  }
+  .find h3 { margin: 0 0 18px; color: var(--thread); }
+  address {
+    font-style: normal;
+    font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+    line-height: 1.4;
+    margin-bottom: 18px;
+  }
+  .contact { margin: 0 0 28px; font-variant-numeric: tabular-nums; }
+  .contact a { text-decoration-color: var(--line); text-underline-offset: .2em; }
+  .button {
+    display: inline-block;
+    padding: 14px 26px;
+    border: 1px solid var(--ink);
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+  }
+  .button:hover { background: var(--ink); color: var(--paper); }
+  .order {
+    display: inline-block;
+    padding: 15px 30px;
+    background: var(--thread);
+    color: #fff;
+    border: 1px solid var(--thread);
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+  }
+  .order:hover { background: var(--paper); color: var(--thread); }
+  .splash .order { margin-top: 10px; }
+  .walkin {
+    margin: 6px 0 0;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .walkin strong { color: var(--ink); font-weight: 500; }
+  .order.ghost { background: transparent; color: var(--thread); }
+  .order.ghost:hover { background: var(--thread); color: #fff; }
+  .hours-note { margin: 20px 0 0; color: var(--muted); font-size: 1rem; }
+  .hours-note strong { color: var(--ink); font-weight: 500; }
+  .hours-note a { color: var(--thread); text-underline-offset: .2em; }
+  .order-cta {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    text-align: center;
+    margin-top: clamp(56px, 8vw, 88px);
+    padding: clamp(40px, 6vw, 64px) 16px;
+    background: var(--wash);
+  }
+  .order-cta p { margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.5rem); }
+  .order-cta .jp { font-family: var(--font-ja); font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); }
+  .order-cta .delivery { margin: 6px 0 0; font-size: 1rem; color: var(--muted); }
+  .order-cta .delivery a { color: var(--thread); text-underline-offset: .2em; }
+  table.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  table.hours th, table.hours td {
+    text-align: left; font-weight: 400;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  table.hours td { text-align: right; }
+  table.hours tr.closed { color: var(--muted); }
+  table.hours tr.today th, table.hours tr.today td { color: var(--thread); font-weight: 500; }
+  @media (max-width: 760px) { .find { grid-template-columns: minmax(0, 1fr); } }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 36px 0 48px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px 32px;
+    color: var(--muted);
+  }
+  footer .wordmark-sm {
+    font-family: var(--font-mark);
+    font-weight: 400;
+    letter-spacing: 0.32em;
+    color: var(--ink);
+  }
+
+  /* ---------- shop photos ---------- */
+  figure.shot { margin: 36px 0 0; }
+  figure.shot img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--wash); }
+  figure.shot figcaption { margin-top: 12px; color: var(--muted); text-align: left; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .thread { animation: none; }
+    .button { transition: none; }
+  }
+
+  :root {
+    --karashi: #d9a514;      /* fills and lines */
+    --karashi-ink: #7a5800;  /* text on white */
+    --karashi-wash: #fbf4de;
+  }
+  :focus-visible { outline-color: var(--karashi-ink); }
+
+  .sister {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--muted); text-decoration: none;
+  }
+  .sister:hover { color: var(--thread); }
+  .sister .tie { width: 18px; height: 1px; background: var(--thread); }
+
+  .wordmark .w-big { font-size: clamp(2.5rem, 8vw, 5rem); }
+  .wordmark .w-small.k { color: var(--karashi-ink); }
+  .thread.k { background: var(--karashi); width: 2px; }
+  .lede { margin: 0; color: var(--muted); max-width: 30em; }
+  .lede .ja { display: block; font-family: var(--font-ja); font-size: .8125rem; letter-spacing: .12em; margin-top: 6px; }
+
+  .order.k { background: var(--karashi); border-color: var(--karashi); color: var(--ink); }
+  .order.k:hover { background: var(--paper); color: var(--karashi-ink); border-color: var(--karashi-ink); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 10px; }
+  .order.line { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .order.line:hover { background: var(--ink); color: var(--paper); }
+
+  nav.bar a:hover { color: var(--karashi-ink); }
+  nav.bar a.home { color: var(--thread); }
+  .now .dot { border-color: var(--karashi); }
+  .now[data-open="true"] .dot { background: var(--karashi); }
+
+  .course > h4, .find h3 { color: var(--karashi-ink); }
+
+  /* menu cards */
+  .dish .names { grid-template-columns: 1fr auto; column-gap: 16px; align-items: baseline; }
+  .dish .price { grid-row: 1; grid-column: 2; font-family: var(--font-mark); font-size: 1.125rem; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+  .dish .names .jp { grid-column: 1 / -1; }
+  .tag {
+    position: absolute; top: 14px; left: 14px; z-index: 1;
+    background: var(--paper); color: var(--ink);
+    padding: 6px 10px 5px;
+  }
+  .tag.new { background: var(--karashi); }
+  .photo figcaption.note {
+    position: absolute; right: 12px; bottom: 12px;
+    background: rgba(17,17,17,.7); color: #fff; padding: 5px 9px 4px;
+  }
+  .best { margin: 0; font-size: 1rem; color: var(--ink); }
+  .best .label { color: var(--karashi-ink); margin-right: 10px; }
+  .tile {
+    background: var(--karashi-wash);
+    border: 1px solid var(--karashi);
+    color: var(--karashi-ink);
+    gap: 6px; text-align: center;
+  }
+  .tile .big { font-family: var(--font-ja); font-weight: 600; font-size: clamp(3rem, 8vw, 5rem); letter-spacing: .2em; margin-right: -.2em; line-height: 1; }
+
+  .set {
+    display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 24px 40px;
+    align-items: center;
+    margin-top: clamp(56px, 8vw, 88px);
+    padding: clamp(28px, 4vw, 40px) clamp(24px, 4vw, 48px);
+    border: 1px solid var(--karashi);
+    background: var(--karashi-wash);
+  }
+  .set h3 { margin: 0; font-family: var(--font-mark); font-weight: 400; letter-spacing: .24em; font-size: clamp(1.25rem, 2.4vw, 1.625rem); }
+  .set h3 .jp { display: block; font-family: var(--font-ja); font-size: .75rem; letter-spacing: .2em; color: var(--muted); margin-top: 8px; }
+  .set .opt { display: grid; gap: 2px; }
+  .set .opt b { font-family: var(--font-mark); font-weight: 400; font-size: 1.5rem; letter-spacing: .04em; color: var(--karashi-ink); font-variant-numeric: tabular-nums; }
+  .set .opt span { color: var(--muted); font-size: 1rem; }
+  @media (max-width: 760px) { .set { grid-template-columns: 1fr 1fr; } .set h3 { grid-column: 1 / -1; } }
+
+  .order-cta { background: var(--karashi-wash); }
+  .order-cta .delivery a { color: var(--karashi-ink); }
+  .hours-note a { color: var(--thread); }
+
+  /* the hand-off back to Tsumugi */
+  .kin {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px clamp(32px, 7vw, 110px); align-items: center;
+    padding: clamp(64px, 10vw, 120px) 0;
+  }
+  .kin figure { margin: 0; }
+  .kin img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--wash); }
+  .kin h2 { font-family: var(--font-en); font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.3; margin: 0 0 .8em; }
+  .kin p { margin: 0 0 1.6em; color: var(--muted); }
+  .kin .ja { font-family: var(--font-ja); font-size: .9375rem; line-height: 2; letter-spacing: .04em; }
+  @media (max-width: 760px) { .kin { grid-template-columns: minmax(0, 1fr); } }
+
+  table.hours tr.today th, table.hours tr.today td { color: var(--karashi-ink); }
+  .hours-big { margin: 0 0 12px; font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.45; }
+  .hours-big a, .lede a { color: var(--karashi-ink); text-underline-offset: .2em; }
+  .hours-big + .hours-note { margin: 0 0 24px; font-family: var(--font-ja); font-size: .875rem; letter-spacing: .06em; }
+  a.now { text-decoration: none; color: var(--ink); }
+  a.now:hover { color: var(--karashi-ink); }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header class="wrap splash" id="top">
+  <div class="centre">
+    <a class="sister label" href="/"><span class="tie" aria-hidden="true"></span>From the kitchen of Ramen Tsumugi<span class="tie" aria-hidden="true"></span></a>
+    <h1 class="wordmark"><span class="w-small k">JAPANESE</span> <span class="w-big">KATSU SANDO</span> <span class="w-small">AMSTERDAM</span></h1>
+    <span class="thread k" aria-hidden="true"></span>
+    <p class="lede">Authentic Japanese katsu sandos, made to share.<span class="ja" lang="ja">本場のカツサンドを、みんなで。</span></p>
+    <p class="lede label">Pop-up · Opening days on <a href="https://www.instagram.com/japanese.katsu.sando/" target="_blank" rel="noopener">Instagram</a></p>
+    <div class="ctas">
+      <a class="order k label" href="https://www.ubereats.com/nl/store/japanese-katsu-sando-marco-polostraat-223h/M6kRy-ygX5awgc5HkuTJMg" target="_blank" rel="noopener">Order on Uber Eats</a>
+      <a class="order line label" href="#find-us">Pick one up</a>
+    </div>
+  </div>
+  <nav class="bar label" aria-label="Sections">
+    <ul>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#find-us">Find us</a></li>
+      <li><a href="https://www.instagram.com/japanese.katsu.sando/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a class="home" href="/">Ramen Tsumugi</a></li>
+    </ul>
+    <a class="now" href="https://www.instagram.com/japanese.katsu.sando/" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Opening hours on Instagram</a>
+  </nav>
+</header>
+
+<main>
+  <figure class="photo wide">
+    <img src="images/katsu-sando.jpg" alt="A katsu sando cut in half, thick pork cutlet and lettuce, wrapped in red and white checked paper" style="object-position: 50% 45%;">
+  </figure>
+
+  <section id="story" class="wrap">
+    <div class="duo">
+      <div class="ja" lang="ja">
+        <h2>同じ釜の飯を、<br>アムステルダムで。</h2>
+        <p>Japanese Katsu Sandoは、Ramen Tsumugiのキッチンから生まれた姉妹ブランドです。Tsumugiチームの一員であるRyunoshinが厨房に立ち、日本で愛されてきた本物のカツサンドを、アムステルダムの皆さんに届けています。</p>
+        <p>日本には「同じ釜の飯を食う」という言葉があります。同じものを一緒に食べることで、人と人の絆は深まる。友だちと、家族と、仲間と。一緒に頬張って、楽しんでください。</p>
+      </div>
+      <div class="en">
+        <h2>Eat from the same pot.</h2>
+        <p>Japanese Katsu Sando is the sister brand of Ramen Tsumugi, made in the Tsumugi kitchen. Ryunoshin, one of the Tsumugi team, runs it as a pop-up, bringing the katsu sando Japan loves to Amsterdam, the way it is meant to be.</p>
+        <p>In Japan we say <em>onaji kama no meshi wo kuu</em>: to eat from the same pot. Sharing the same food is how people grow close. So grab a sando with friends, family or the people you work with, and enjoy it together.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="menu" class="wrap">
+    <div class="head">
+      <h2>MENU</h2>
+      <span class="kana" lang="ja">メニュー</span>
+    </div>
+
+    <div class="signature">
+      <article class="dish">
+        <figure class="photo square">
+          <span class="tag label">Signature</span>
+          <img src="images/katsu-sando.jpg" alt="Katsu sando with a thick pork cutlet and crisp lettuce" loading="lazy">
+        </figure>
+        <div class="names">
+          <h3>Katsu Sando</h3>
+          <span class="price">€10.90</span>
+          <span class="jp" lang="ja">カツサンド</span>
+        </div>
+        <p>Thick, crispy pork cutlet, crunchy lettuce, tangy sauce, Japanese mayo and a touch of mustard.</p>
+        <p class="best"><span class="label">Best with</span>Egg omelette +€1.50</p>
+      </article>
+
+      <article class="dish">
+        <figure class="photo square">
+          <img src="images/ebi-katsu-sando.jpg" alt="Ebi katsu sando with two crispy prawn cutlets and lettuce" loading="lazy">
+        </figure>
+        <div class="names">
+          <h3>Ebi Katsu Sando</h3>
+          <span class="price">€11.90</span>
+          <span class="jp" lang="ja">海老カツサンド</span>
+        </div>
+        <p>Two crispy prawn cutlets, tartar sauce, crunchy lettuce, tangy sauce and a touch of mustard.</p>
+        <p class="best"><span class="label">Best with</span>Egg omelette +€1.50</p>
+      </article>
+
+      <article class="dish">
+        <figure class="photo square">
+          <img src="images/karaage-egg-sando.jpg" alt="Karaage egg sando with fried chicken, Japanese omelette and lettuce" loading="lazy">
+        </figure>
+        <div class="names">
+          <h3>Karaage Egg Sando</h3>
+          <span class="price">€9.90</span>
+          <span class="jp" lang="ja">唐揚げエッグサンド</span>
+        </div>
+        <p>Juicy karaage, fluffy Japanese omelette, crunchy lettuce, tangy sauce and a touch of mustard.</p>
+        <p class="best"><span class="label">Best with</span>Kimchi +€1.50 · Cheese +€1.00</p>
+      </article>
+
+      <article class="dish">
+        <figure class="photo square tile" aria-label="Tamago sando, photo coming soon">
+          <span class="tag new label">New</span>
+          <span class="big" lang="ja" aria-hidden="true">玉子</span>
+          <span class="label">Photo coming soon</span>
+        </figure>
+        <div class="names">
+          <h3>Tamago Sando</h3>
+          <span class="price">€8.90</span>
+          <span class="jp" lang="ja">玉子サンド</span>
+        </div>
+        <p>Thick, fluffy Japanese omelette (atsuyaki tamago), Japanese mayo and a touch of mustard.</p>
+      </article>
+    </div>
+
+    <div class="set">
+      <h3>MAKE IT A SET<span class="jp" lang="ja">セットにする</span></h3>
+      <div class="opt"><b>+€5.00</b><span>Waffle fries</span></div>
+      <div class="opt"><b>+€8.00</b><span>Waffle fries &amp; a drink</span></div>
+    </div>
+
+    <div class="order-cta">
+      <p>Get it delivered, or come and pick one up.</p>
+      <span class="jp" lang="ja">デリバリーでも、お店でも。</span>
+      <a class="order k label" href="https://www.ubereats.com/nl/store/japanese-katsu-sando-marco-polostraat-223h/M6kRy-ygX5awgc5HkuTJMg" target="_blank" rel="noopener">Order on Uber Eats</a>
+      <p class="delivery">Follow us on <a href="https://www.instagram.com/japanese.katsu.sando/" target="_blank" rel="noopener">Instagram</a> for new sandos.</p>
+    </div>
+  </section>
+
+  <section id="find-us" class="wrap">
+    <div class="head">
+      <h2>FIND US</h2>
+      <span class="kana" lang="ja">店舗情報</span>
+    </div>
+    <div class="find">
+      <div>
+        <h3 class="label">Inside Ramen Tsumugi</h3>
+        <address>Marco Polostraat 223H<br>1056 DL Amsterdam</address>
+        <p class="contact">Phone <a href="tel:+31634252165">+31 6 34252165</a></p>
+        <a class="button label" href="https://www.google.com/maps/search/?api=1&amp;query=Ramen+Tsumugi+Amsterdam%2C+Marco+Polostraat+223H%2C+1056+DL+Amsterdam" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+      <div>
+        <h3 class="label">Hours</h3>
+        <p class="hours-big">Our opening days and hours change with the pop-up. Please check <a href="https://www.instagram.com/japanese.katsu.sando/" target="_blank" rel="noopener">@japanese.katsu.sando</a> on Instagram before you come.</p>
+        <p class="hours-note" lang="ja">営業日・営業時間はInstagramをご確認ください。</p>
+        <a class="order k label" href="https://www.instagram.com/japanese.katsu.sando/" target="_blank" rel="noopener">See hours on Instagram</a>
+        <p class="hours-note"><strong>A pop-up in the Tsumugi shop.</strong> Sandos are made to order at the counter.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="wrap" aria-labelledby="kin-title">
+    <div class="kin">
+      <figure>
+        <img src="images/tantanmen.jpg" alt="A bowl of tantanmen at Ramen Tsumugi" loading="lazy" style="object-position: 50% 55%;">
+      </figure>
+      <div>
+        <span class="label" style="color: var(--thread)">Our sister shop</span>
+        <h2 id="kin-title">Come back in the evening for a bowl.</h2>
+        <p>In the evening, the same kitchen turns into Ramen Tsumugi, serving tantanmen and ramen. See the Tsumugi page for opening hours.</p>
+        <p class="ja" lang="ja">カツサンドと同じキッチンで、夜はRamen Tsumugiがらーめんをお出ししています。</p>
+        <a class="order ghost label" href="/">Visit Ramen Tsumugi</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span class="wordmark-sm">JAPANESE KATSU SANDO</span>
+  <span class="label"><a href="/">A sister brand of Ramen Tsumugi</a> · Marco Polostraat 223H · Amsterdam</span>
+</footer>
+</body>
+</html>

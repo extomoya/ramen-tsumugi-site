@@ -366,6 +366,22 @@
   figure.shot img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--wash); }
   figure.shot figcaption { margin-top: 12px; color: var(--muted); text-align: left; }
 
+  .sando-link {
+    display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 24px 32px; align-items: center;
+    margin-top: 24px; padding: 20px; text-decoration: none;
+    border: 1px solid #d9a514; background: #fbf4de;
+    transition: background .2s ease;
+  }
+  .sando-link:hover { background: #f6e8bd; }
+  .sando-link img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .sando-link .txt { display: grid; gap: 6px; }
+  .sando-link .label { color: #7a5800; }
+  .sando-link strong { font-weight: 400; font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1.2; }
+  .sando-link .jp { font-family: var(--font-ja); font-size: .8125rem; letter-spacing: .12em; color: var(--muted); }
+  .sando-link .hrs { font-size: 1rem; color: var(--muted); }
+  .sando-link .go { margin-top: 8px; }
+  @media (max-width: 560px) { .sando-link { grid-template-columns: minmax(0, 1fr); } }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .thread { animation: none; }
@@ -390,6 +406,7 @@
       <li><a href="#tebi-reservations">Reservations</a></li>
       <li><a href="https://live.tebi.co/api/u/qDe2d9AvKE8=" target="_blank" rel="noopener">Takeaway</a></li>
       <li><a href="https://www.instagram.com/ramen_tsumugi/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="/katsu-sando" style="color:#7a5800">Katsu Sando</a></li>
     </ul>
     <span class="now" id="open-status" data-open="false"><span class="dot" aria-hidden="true"></span><span id="open-text">17:00 – 22:00 · Sun 16:00 – 21:00 · Closed Tue</span></span>
   </nav>
@@ -512,6 +529,17 @@
       <a class="order label" href="https://live.tebi.co/api/u/qDe2d9AvKE8=" target="_blank" rel="noopener">Order online for takeaway</a>
       <p class="delivery">Or get it delivered: <a href="https://www.ubereats.com/nl/store/ramen-tsumugi-amsterdam/NBnr9yaUUmaVuMng3HaR_Q" target="_blank" rel="noopener">Uber Eats</a> · <a href="https://www.thuisbezorgd.nl/menu/yancha-ramen" target="_blank" rel="noopener">Thuisbezorgd.nl</a></p>
     </div>
+
+    <a class="sando-link" href="/katsu-sando">
+      <img src="images/katsu-sando.jpg" alt="A katsu sando wrapped in checked paper" loading="lazy">
+      <span class="txt">
+        <span class="label">Also from our kitchen</span>
+        <strong>Japanese Katsu Sando</strong>
+        <span class="jp" lang="ja">姉妹ブランド「ジャパニーズ・カツサンド」</span>
+        <span class="hrs">Pop-up · Opening hours on Instagram</span>
+        <span class="go label">See the sandos &rarr;</span>
+      </span>
+    </a>
   </section>
 
   <section id="find-us" class="wrap">
