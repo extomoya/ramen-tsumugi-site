@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Cookie consent defaults (must come before Google Tag Manager) -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+(function(){
+  var c = null;
+  try { c = localStorage.getItem('tsumugi_consent'); } catch (e) {}
+  var g = c === 'granted' ? 'granted' : 'denied';
+  gtag('consent', 'default', {ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g});
+  if (g === 'granted') dataLayer.push({event: 'consent_granted'});
+})();
+</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -62,7 +74,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main class="wrap">
   <h1>PRIVACY POLICY</h1>
-  <p class="updated">Last updated: 3 December 2026</p>
+  <p class="updated">Last updated: 17 December 2026</p>
 
   <p>This policy explains what personal data we collect when you visit our website, book a table or order takeaway, why we collect it, and what rights you have. We keep it short and only collect what we need.</p>
 
@@ -101,9 +113,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p>We keep data for longer only when the law requires it, for example for tax records.</p>
 
   <h2>6. Cookies</h2>
-  <p>Analytics and advertising cookies are only placed after you agree in the cookie banner. Our reservation and ordering system may also use cookies that are strictly necessary for booking or ordering to work; these do not need your consent.</p>
+  <p>Analytics and advertising cookies are only placed after you agree in the cookie banner. Our reservation and ordering system may also use cookies that are strictly necessary for booking or ordering to work; these do not need your consent. We remember your choice in your browser's storage, so we don't have to ask you again on every visit.</p>
   <p><strong>How to withdraw your consent.</strong> You can withdraw your consent at any time, as easily as you gave it:</p>
   <ul>
+    <li>click &ldquo;Cookie settings&rdquo; at the bottom of any page of this website and choose again;</li>
     <li>delete the cookies for our website and ordering pages in your browser settings. The cookie banner will then appear again on your next visit, and you can choose again; or</li>
     <li>email us at <a href="mailto:ramen.tsumugi@gmail.com">ramen.tsumugi@gmail.com</a> and we will help you.</li>
   </ul>
@@ -122,9 +135,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <footer>
   <div class="wrap">
-    <span class="label">Ramen Tsumugi Amsterdam · Marco Polostraat 223H · Amsterdam</span>
+    <span class="label">Ramen Tsumugi Amsterdam · Marco Polostraat 223H · Amsterdam · <button type="button" class="label" data-cookie-settings style="background:none;border:0;padding:0;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.2em">Cookie settings</button></span>
   </div>
 </footer>
 
+<script src="/consent.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Cookie consent defaults (must come before Google Tag Manager) -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+(function(){
+  var c = null;
+  try { c = localStorage.getItem('tsumugi_consent'); } catch (e) {}
+  var g = c === 'granted' ? 'granted' : 'denied';
+  gtag('consent', 'default', {ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g});
+  if (g === 'granted') dataLayer.push({event: 'consent_granted'});
+})();
+</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -643,7 +655,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <footer class="wrap">
   <span class="wordmark-sm">RAMEN TSUMUGI AMSTERDAM</span>
-  <span class="label">Marco Polostraat 223H · Amsterdam</span>
+  <span class="label">Marco Polostraat 223H · Amsterdam · <button type="button" class="label" data-cookie-settings style="background:none;border:0;padding:0;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.2em">Cookie settings</button></span>
 </footer>
 
 <script>
@@ -712,5 +724,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- Tebi reservation widget -->
 <script src="https://live.tebi.co/ecom/widget-manager.js" data-widget-token="538417_7b3616fbbd6fae4c38d4fafa303aaccfff8059337d6ce2223b6845fdf9ef3464" id="tebi" data-no-minify="1"></script>
+<script src="/consent.js" defer></script>
 </body>
 </html>
