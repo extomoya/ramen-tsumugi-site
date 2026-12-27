@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Cookie consent defaults (must come before Google Tag Manager) -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+(function(){
+  var c = null;
+  try { c = localStorage.getItem('tsumugi_consent'); } catch (e) {}
+  var g = c === 'granted' ? 'granted' : 'denied';
+  gtag('consent', 'default', {ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g});
+  if (g === 'granted') dataLayer.push({event: 'consent_granted'});
+})();
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W2NP2ND6');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs · Kitchen &amp; floor staff · Ramen Tsumugi Amsterdam</title>
+<meta name="description" content="Ramen Tsumugi Amsterdam is hiring kitchen and floor staff, at least 2 days a week. English needed. People who want to learn ramen are welcome. Apply by Instagram message.">
+<link rel="canonical" href="https://tsumugi.nl/jobs">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tsumugi.nl/jobs">
+<meta property="og:title" content="We're hiring: kitchen &amp; floor staff · Ramen Tsumugi Amsterdam">
+<meta property="og:description" content="At least 2 days a week. English needed. Want to learn ramen? Send us a message on Instagram.">
+<meta property="og:image" content="https://tsumugi.nl/images/interior.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ffffff;
+    --wash: #f3f3f1;
+    --ink: #111111;
+    --muted: #6b6b6b;
+    --line: #e2e2df;
+    --thread: #2b3f8c;
+    --font-mark: "Josefin Sans", "Futura", "Avenir Next", Arial, sans-serif;
+    --font-en: "EB Garamond", "Garamond", Georgia, serif;
+    --font-ja: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --gutter: clamp(20px, 6vw, 88px);
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--font-en); font-size: 1.125rem; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--thread); outline-offset: 3px; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); }
+  .label {
+    font-family: var(--font-mark); font-size: 0.6875rem; font-weight: 400;
+    letter-spacing: 0.28em; text-transform: uppercase;
+  }
+  .ja { font-family: var(--font-ja); }
+
+  /* hero */
+  .hero {
+    display: grid; justify-items: center; text-align: center; gap: 22px;
+    padding-top: clamp(72px, 12vw, 140px); padding-bottom: clamp(56px, 8vw, 96px);
+  }
+  .hero .kicker { color: var(--thread); }
+  .hero h1 {
+    margin: 0; font-family: var(--font-mark); font-weight: 300; line-height: 1.05;
+    font-size: clamp(1.875rem, 7vw, 4.75rem); letter-spacing: 0.24em; margin-right: -0.24em;
+  }
+  .hero .jp { font-family: var(--font-ja); font-size: 0.875rem; letter-spacing: 0.3em; color: var(--muted); }
+  .thread { width: 1px; height: 56px; background: var(--thread); }
+  .hero .lede { margin: 0; max-width: 32em; font-size: clamp(1.125rem, 1.8vw, 1.3125rem); }
+  .hero .lede .ja { display: block; margin-top: 10px; font-size: 0.9375rem; line-height: 2; color: var(--muted); }
+
+  .order {
+    display: inline-block; padding: 15px 30px; text-decoration: none;
+    background: var(--thread); color: #fff; border: 1px solid var(--thread);
+    transition: background .2s ease, color .2s ease;
+  }
+  .order:hover { background: var(--paper); color: var(--thread); }
+  .order.ghost { background: transparent; color: var(--thread); }
+  .order.ghost:hover { background: var(--thread); color: #fff; }
+
+  .photo { margin: 0; background: var(--wash); aspect-ratio: 16 / 7; overflow: hidden; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 60%; }
+  @media (max-width: 640px) { .photo { aspect-ratio: 4 / 3; } }
+
+  /* section heads */
+  .head { text-align: center; display: grid; justify-items: center; gap: 10px; padding: clamp(72px, 10vw, 120px) 0 clamp(36px, 5vw, 56px); }
+  .head h2 {
+    margin: 0 -0.3em 0 0; font-family: var(--font-mark); font-weight: 400; line-height: 1;
+    font-size: clamp(1.75rem, 3.6vw, 2.5rem); letter-spacing: 0.3em;
+  }
+  .head .kana { font-family: var(--font-ja); font-size: 0.75rem; letter-spacing: 0.3em; color: var(--muted); }
+  .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+  /* positions */
+  .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 56px); }
+  .role { border: 1px solid var(--line); padding: clamp(28px, 4vw, 44px); display: grid; gap: 10px; align-content: start; }
+  .role h3 { margin: 0; font-family: var(--font-mark); font-weight: 300; font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: 0.2em; }
+  .role .ja-name { font-family: var(--font-ja); font-size: 0.8125rem; letter-spacing: 0.2em; color: var(--muted); }
+  .role p { margin: 8px 0 0; color: var(--muted); }
+  .role .tag { margin-top: 10px; color: var(--thread); }
+  @media (max-width: 640px) { .roles { grid-template-columns: minmax(0, 1fr); } }
+
+  /* two-column text blocks */
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 7vw, 110px); }
+  .duo ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .duo li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .duo .ja li { font-size: 0.9375rem; letter-spacing: 0.04em; }
+  .duo p { margin: 0; }
+  .duo p + p { margin-top: 1em; }
+  .duo .ja p { font-size: 0.9375rem; line-height: 2.1; letter-spacing: 0.04em; }
+  .welcome { margin-top: 32px; padding: 22px 26px; background: var(--wash); }
+  .welcome .label { color: var(--thread); display: block; margin-bottom: 6px; }
+  @media (max-width: 760px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+
+  /* apply */
+  .apply {
+    margin: clamp(72px, 10vw, 120px) 0; padding: clamp(40px, 6vw, 72px) clamp(20px, 5vw, 64px);
+    background: var(--wash); display: grid; justify-items: center; text-align: center; gap: 20px;
+  }
+  .apply h2 { margin: 0; font-family: var(--font-mark); font-weight: 400; font-size: clamp(1.5rem, 3vw, 2.125rem); letter-spacing: 0.24em; margin-right: -0.24em; }
+  .apply p { margin: 0; max-width: 34em; }
+  .apply .ja { font-size: 0.9375rem; line-height: 2; color: var(--muted); }
+  .apply ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; }
+  .apply ol li { background: var(--paper); border: 1px solid var(--line); padding: 8px 14px; font-size: 1rem; }
+  .apply .handle { color: var(--thread); }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 36px 0 48px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 32px;
+    color: var(--muted);
+  }
+  footer .wordmark-sm { font-family: var(--font-mark); letter-spacing: 0.32em; color: var(--ink); }
+  footer a { text-decoration: none; }
+  .now { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .order { transition: none; }
+  }
+</style>
+<link rel="stylesheet" href="/menu.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W2NP2ND6"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="topbar">
+  <div class="in">
+    <a class="brand-link" href="/"><span class="long">RAMEN TSUMUGI AMSTERDAM</span><span class="short">TSUMUGI</span></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1 L22 1 M0 7 L22 7 M0 13 L22 13"></path></svg></button>
+  </div>
+</div>
+
+<div class="site-menu" id="site-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="head-row">
+    <div class="head">
+      <a class="brand-link" href="/"><span class="long">RAMEN TSUMUGI AMSTERDAM</span><span class="short">TSUMUGI</span></a>
+      <button class="menu-btn" type="button" data-menu-close>Close <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2 L18 18 M18 2 L2 18"></path></svg></button>
+    </div>
+  </div>
+  <div class="body">
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="/#about">About <span class="ja" lang="ja">私たちについて</span></a></li>
+        <li><a href="/#menu">Menu <span class="ja" lang="ja">メニュー</span></a></li>
+        <li><a href="/#find-us">Find us <span class="ja" lang="ja">店舗情報</span></a></li>
+        <li><a href="https://live.tebi.co/api/u/qDe2d9AvKE8=" target="_blank" rel="noopener">Takeaway <span class="ja" lang="ja">テイクアウト</span></a></li>
+        <li><a href="https://www.instagram.com/ramen_tsumugi/" target="_blank" rel="noopener">Instagram <span class="ja" lang="ja">インスタグラム</span></a></li>
+        <li><a href="/jobs" aria-current="page">Jobs <span class="ja" lang="ja">求人</span></a></li>
+        <li class="kin-link"><a href="/katsu-sando">Katsu Sando <span class="ja" lang="ja">姉妹店カツサンド</span></a></li>
+      </ul>
+    </nav>
+    <div class="info">
+      <span class="tie" aria-hidden="true"></span>
+      <div>
+        <h3>Address</h3>
+        <p class="addr">Marco Polostraat 223H<br>1056 DL Amsterdam</p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <p>17:00 – 22:00 · Sun 16:00 – 21:00<br><span class="muted">Closed on Tuesdays · Mostly walk-in</span></p>
+      </div>
+      <div class="menu-ctas">
+        <a class="order label" href="https://ig.me/m/ramen_tsumugi" target="_blank" rel="noopener">Apply on Instagram</a>
+        <a class="order ghost label" href="/">Back to Tsumugi</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <header class="wrap hero" id="top">
+    <span class="kicker label">Join the team</span>
+    <h1>WE'RE HIRING</h1>
+    <span class="jp" lang="ja">スタッフ募集</span>
+    <span class="thread" aria-hidden="true"></span>
+    <p class="lede">Ramen Tsumugi is a small ramen shop in Amsterdam West, where Japan and the Netherlands meet one bowl at a time. We're looking for people to join our kitchen and floor team.<span class="ja" lang="ja">アムステルダム・ウエストの小さならーめん屋、Ramen Tsumugiでは、キッチンとホールのスタッフを募集しています。</span></p>
+    <a class="order label" href="https://ig.me/m/ramen_tsumugi" target="_blank" rel="noopener">Apply on Instagram</a>
+  </header>
+
+  <figure class="photo">
+    <img src="images/interior.jpg" alt="Inside Ramen Tsumugi: a counter with stools, wooden tables and an open kitchen">
+  </figure>
+
+  <section class="wrap" id="positions" aria-labelledby="positions-title">
+    <div class="head">
+      <h2 id="positions-title">POSITIONS</h2>
+      <span class="kana" lang="ja">募集職種</span>
+    </div>
+    <div class="roles">
+      <article class="role">
+        <h3>KITCHEN</h3>
+        <span class="ja-name" lang="ja">キッチンスタッフ</span>
+        <p>Cook and serve our ramen with the kitchen team, from tantanmen to sides.</p>
+        <span class="tag label">2+ days a week</span>
+      </article>
+      <article class="role">
+        <h3>FLOOR</h3>
+        <span class="ja-name" lang="ja">ホールスタッフ</span>
+        <p>Welcome our guests, take care of the room and make every visit a good one.</p>
+        <span class="tag label">2+ days a week</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="you" aria-labelledby="you-title">
+    <div class="head">
+      <h2 id="you-title">WHAT MATTERS</h2>
+      <span class="kana" lang="ja">大切にしていること</span>
+    </div>
+    <div class="duo">
+      <div>
+        <ul>
+          <li>Available at least 2 days a week</li>
+          <li>You can communicate in English</li>
+          <li>You're on time, every time</li>
+          <li>You care about your team</li>
+          <li>You respect culture: the food, the craft and the people you work with</li>
+        </ul>
+        <div class="welcome">
+          <span class="label">Especially welcome</span>
+          People who want to learn about ramen.
+        </div>
+      </div>
+      <div class="ja" lang="ja">
+        <ul>
+          <li>週2日以上勤務できる方</li>
+          <li>英語でコミュニケーションが取れる方</li>
+          <li>時間を守れる方</li>
+          <li>チームを大切にできる方</li>
+          <li>文化を大切にできる方</li>
+        </ul>
+        <div class="welcome">
+          <span class="label">歓迎</span>
+          ラーメンを勉強したい方、大歓迎です。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="pay" aria-labelledby="pay-title">
+    <div class="head">
+      <h2 id="pay-title">PAY</h2>
+      <span class="kana" lang="ja">給与</span>
+    </div>
+    <div class="duo">
+      <div>
+        <p>Hourly wage to be discussed.</p>
+        <p>We recognise initiative quickly: show us what you can do, and we'll review your pay quickly too.</p>
+      </div>
+      <div class="ja" lang="ja">
+        <p>時給は応相談。</p>
+        <p>積極性に応じて、迅速に評価します。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="apply" aria-labelledby="apply-title">
+    <div class="apply">
+      <h2 id="apply-title">HOW TO APPLY</h2>
+      <p>Send us a direct message on Instagram at <a class="handle" href="https://www.instagram.com/ramen_tsumugi/" target="_blank" rel="noopener">@ramen_tsumugi</a>. Tell us:</p>
+      <ol>
+        <li>Your name</li>
+        <li>Kitchen or floor</li>
+        <li>The days you can work</li>
+        <li>A few words about you</li>
+      </ol>
+      <p class="ja" lang="ja">Instagram（@ramen_tsumugi）にメッセージをお送りください。お名前、希望（キッチン／ホール）、勤務できる曜日、簡単な自己紹介を添えてください。</p>
+      <a class="order label" href="https://ig.me/m/ramen_tsumugi" target="_blank" rel="noopener">Message us on Instagram</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span class="wordmark-sm">RAMEN TSUMUGI AMSTERDAM</span>
+  <span class="label"><a href="/">Marco Polostraat 223H · Amsterdam</a> · <button type="button" class="label" data-cookie-settings style="background:none;border:0;padding:0;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.2em">Cookie settings</button></span>
+</footer>
+
+<script src="/menu.js"></script>
+<script src="/consent.js" defer></script>
+</body>
+</html>
