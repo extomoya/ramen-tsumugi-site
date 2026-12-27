@@ -131,23 +131,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   @keyframes spin { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
-  nav.bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px 24px;
-    padding: 18px 0 26px;
-  }
-  nav.bar ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 34px;
-    list-style: none;
-    margin: 0; padding: 0;
-  }
-  nav.bar a { text-decoration: none; }
-  nav.bar a:hover { color: var(--thread); }
+  .bar { display: flex; justify-content: center; padding: 18px 0 26px; }
   .now {
     display: inline-flex;
     align-items: center;
@@ -423,8 +407,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .order.line { background: transparent; color: var(--ink); border-color: var(--ink); }
   .order.line:hover { background: var(--ink); color: var(--paper); }
 
-  nav.bar a:hover { color: var(--karashi-ink); }
-  nav.bar a.home { color: var(--thread); }
+  /* menu colours for this page (see /menu.css) */
+  :root { --menu-hover: var(--karashi-ink); --menu-accent: var(--karashi-ink); --menu-wash: var(--karashi-wash); --sister: var(--thread); }
   .now .dot { border-color: var(--karashi); }
   .now[data-open="true"] .dot { background: var(--karashi); }
 
@@ -495,12 +479,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   footer a { text-decoration: none; }
   footer a:hover { color: var(--ink); }
 </style>
+<link rel="stylesheet" href="/menu.css">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W2NP2ND6"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+<div class="topbar">
+  <div class="in">
+    <a class="brand-link" href="#top"><span class="long">JAPANESE KATSU SANDO</span><span class="short">KATSU SANDO</span></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1 L22 1 M0 7 L22 7 M0 13 L22 13"></path></svg></button>
+  </div>
+</div>
 
 <header class="wrap splash" id="top">
   <div class="centre">
@@ -514,17 +506,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a class="order line label" href="#find-us">Pick one up</a>
     </div>
   </div>
-  <nav class="bar label" aria-label="Sections">
-    <ul>
-      <li><a href="#story">Story</a></li>
-      <li><a href="#menu">Menu</a></li>
-      <li><a href="#find-us">Find us</a></li>
-      <li><a href="https://www.instagram.com/japanese.katsu.sando/" target="_blank" rel="noopener">Instagram</a></li>
-      <li><a class="home" href="/">Ramen Tsumugi</a></li>
-    </ul>
+  <div class="bar label">
     <a class="now" href="https://www.instagram.com/japanese.katsu.sando/" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Opening hours on Instagram</a>
-  </nav>
+  </div>
 </header>
+
+<div class="site-menu" id="site-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="head-row">
+    <div class="head">
+      <a class="brand-link" href="#top"><span class="long">JAPANESE KATSU SANDO</span><span class="short">KATSU SANDO</span></a>
+      <button class="menu-btn" type="button" data-menu-close>Close <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2 L18 18 M18 2 L2 18"></path></svg></button>
+    </div>
+  </div>
+  <div class="body">
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#story">Story <span class="ja" lang="ja">ストーリー</span></a></li>
+        <li><a href="#menu">Menu <span class="ja" lang="ja">メニュー</span></a></li>
+        <li><a href="#find-us">Find us <span class="ja" lang="ja">店舗情報</span></a></li>
+        <li><a href="https://www.ubereats.com/nl/store/japanese-katsu-sando-marco-polostraat-223h/M6kRy-ygX5awgc5HkuTJMg" target="_blank" rel="noopener">Uber Eats <span class="ja" lang="ja">デリバリー</span></a></li>
+        <li><a href="https://www.instagram.com/japanese.katsu.sando/" target="_blank" rel="noopener">Instagram <span class="ja" lang="ja">インスタグラム</span></a></li>
+        <li class="kin-link"><a href="/">Ramen Tsumugi <span class="ja" lang="ja">姉妹店</span></a></li>
+      </ul>
+    </nav>
+    <div class="info">
+      <span class="tie" aria-hidden="true"></span>
+      <div>
+        <h3>Inside Ramen Tsumugi</h3>
+        <p class="addr">Marco Polostraat 223H<br>1056 DL Amsterdam</p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <p>Pop-up · opening days change.<br><span class="muted">Check <a href="https://www.instagram.com/japanese.katsu.sando/" target="_blank" rel="noopener">@japanese.katsu.sando</a> before you come.</span></p>
+      </div>
+      <div class="menu-ctas">
+        <a class="order k label" href="https://www.ubereats.com/nl/store/japanese-katsu-sando-marco-polostraat-223h/M6kRy-ygX5awgc5HkuTJMg" target="_blank" rel="noopener">Order on Uber Eats</a>
+        <a class="order line label" href="https://www.instagram.com/japanese.katsu.sando/" target="_blank" rel="noopener">Hours on Instagram</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <main>
   <figure class="photo wide">
@@ -667,6 +688,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <span class="wordmark-sm">JAPANESE KATSU SANDO</span>
   <span class="label"><a href="/">A sister brand of Ramen Tsumugi</a> · Marco Polostraat 223H · Amsterdam · <button type="button" class="label" data-cookie-settings style="background:none;border:0;padding:0;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.2em">Cookie settings</button></span>
 </footer>
+<script src="/menu.js"></script>
 <script src="/consent.js" defer></script>
 </body>
 </html>
